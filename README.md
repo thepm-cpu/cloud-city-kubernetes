@@ -43,6 +43,6 @@ Autoscaling also needs metrics-server.
 
 ## What I learned
 
-- I deleted a single pod and it never came back, why? because each pods is created with a unique end tag
-- I releoded v99 and users noticed nothing because, the kubernetes services ensures that the all users are directed to one address so the available pods serve the users
-- I put heavy load on the app and it stopped at 10 pods, because the max amount of pods i allowed to be deployed is 10.
+- I deleted a bare pod and it never came back, because nothing was told to keep it running. With a Deployment, a new pod replaced it.
+- I released a version that did not exist. Users noticed nothing, because the Deployment kept 4 old pods running and the Service sent requests only to them.
+- Under heavy load, the app stopped at 10 pods while still about 95% busy, because 10 was the limit I set. A limit controls cost, but if it is too low, the app stays slow.
