@@ -46,3 +46,4 @@ Autoscaling also needs metrics-server.
 - I deleted a bare pod and it never came back, because nothing was told to keep it running. With a Deployment, a new pod replaced it.
 - I released a version that did not exist. Users noticed nothing, because the Deployment kept 4 old pods running and the Service sent requests only to them.
 - Under heavy load, the app stopped at 10 pods while still about 95% busy, because 10 was the limit I set. A limit controls cost, but if it is too low, the app stays slow.
+- we need to keep the datas in a pvc and always have a backup of the pvc to ensure we dont loose the data in a catastropic event.

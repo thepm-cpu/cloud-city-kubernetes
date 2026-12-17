@@ -53,6 +53,17 @@ http_requests_total{{method="GET",endpoint="/health"}} 5
 app_health 1
 """
     return metrics_data, 200, {'Content-Type': 'text/plain'}
-
+@app.route('/visits')
+def visits():
+    pod = socket.gethostname()
+    conn = get_db_connection()
+    cur = conn.cursor()
+    cur.execute('CREATE TABLE IF NOT EXISTS visits (id SERIAL PRIMARY KEY, pod TEXT)')
+    cur.execute('INSERT INTO visits (pod) VALUES (%s)', (pod,))
+    cur.execute('SELECT COUNT(*) FROM visits')
+    total = cur.fetchone()[0]
+    conn.commit()
+    conn.close()
+    return jsonify({'total_visits': total, 'served_by': pod})
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)

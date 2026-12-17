@@ -13,7 +13,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: cloud-city-app:v3
+          image: cloud-city-app:v4
           resources:
             requests:
               cpu: 50m
