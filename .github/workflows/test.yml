@@ -1,0 +1,14 @@
+name: Test on Kubernetes
+on: [push]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t cloud-city-app:v3 .
+      - run: kind create cluster --name cloud-city --wait 2m
+      - run: kind load docker-image cloud-city-app:v3 --name cloud-city
+      - run: kubectl create secret generic cloud-city-db --from-literal=DATABASE_PASSWORD="$(openssl rand -hex 12)"
+      - run: kubectl apply -f k8s/
+      - run: kubectl rollout status deployment/cloud-city-app --timeout=180s
+      - run: sleep 5 && bash test.sh

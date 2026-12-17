@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-city-app
+spec:
+  selector:
+    matchLabels:
+      app: cloud-city
+  template:
+    metadata:
+      labels:
+        app: cloud-city
+    spec:
+      containers:
+        - name: web
+          image: cloud-city-app:v3
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+          envFrom:
+            - configMapRef:
+                name: cloud-city-settings
+            - secretRef:
+                name: cloud-city-db
+          ports:
+            - containerPort: 5000
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 5000
+            periodSeconds: 5
